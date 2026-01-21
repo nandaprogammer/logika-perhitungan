@@ -1,0 +1,152 @@
+<?php
+// Variabel untuk menyimpan hasil perhitungan
+$hasil = "";
+
+// Variabel untuk menyimpan nama operasi
+$operator_text = "";
+
+// Mengecek apakah tombol "Hitung" sudah ditekan
+if (isset($_POST['proses'])) {
+
+    // Mengambil nilai angka pertama dari form
+    $angka1 = $_POST['angka1'];
+
+    // Mengambil nilai angka kedua dari form
+    $angka2 = $_POST['angka2'];
+
+    // Mengambil operator yang dipilih
+    $operator = $_POST['operator'];
+
+    // Percabangan untuk menentukan operasi perhitungan
+    if ($operator == "tambah") {
+        $hasil = $angka1 + $angka2;
+        $operator_text = "Penambahan";
+
+    } elseif ($operator == "kurang") {
+        $hasil = $angka1 - $angka2;
+        $operator_text = "Pengurangan";
+
+    } elseif ($operator == "kali") {
+        $hasil = $angka1 * $angka2;
+        $operator_text = "Perkalian";
+
+    } elseif ($operator == "bagi") {
+
+        // Validasi agar tidak terjadi pembagian dengan nol
+        if ($angka2 == 0) {
+            $hasil = "Error: Pembagian dengan nol";
+        } else {
+            $hasil = $angka1 / $angka2;
+        }
+        $operator_text = "Pembagian";
+
+    } elseif ($operator == "modulus") {
+
+        // Validasi agar tidak terjadi modulus dengan nol
+        if ($angka2 == 0) {
+            $hasil = "Error: Modulus dengan nol";
+        } else {
+            $hasil = $angka1 % $angka2;
+        }
+        $operator_text = "Modulus";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator sirkel F1</title>
+
+    <style>
+        body {
+            background-image: url(https://i.pinimg.com/1200x/f1/f4/ce/f1f4ce79e0c0ccfdbe0fa470d5dcfaa0.jpg);
+            background-size: 407mm;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 350px;
+            margin: 100px auto;
+            background: white;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .hasil {
+            background: #00ff73;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+         .pembagian {
+            background-color: red;
+         }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <center><h2>Kalkulator Simpel</h2></center>
+<br>
+    <!-- Form menggunakan metode POST -->
+    <form method="post">
+
+        <!-- Input angka pertama -->
+        <label>Input Angka Pertama</label>
+        <input type="number" name="angka1" required>
+
+        <!-- Input angka kedua -->
+        <label>Input Angka Kedua</label>
+        <input type="number" name="angka2" required>
+
+        <!-- Pilihan operasi -->
+        <label>Pilih salah satu operasi Perhitungan</label>
+        <select name="operator" required>
+            <option value="tambah">Penambahan</option>
+            <option value="kurang">Pengurangan</option>
+            <option value="kali">Perkalian</option>
+            <option value="bagi">Pembagian</option>
+            <option value="modulus">Modulus</option>
+        </select>
+
+        <!-- Tombol untuk memproses perhitungan -->
+        <button type="submit" name="proses">Hitung Hasil</button>
+    </form>
+
+    <!-- Menampilkan hasil jika sudah dihitung -->
+    <?php if ($hasil !== "") { ?>
+        <div class="hasil">
+            Operasi: <?php echo $operator_text; ?><br>
+            Hasil dari <?php echo $operator_text; "angka1" !== "angka2"  ?>
+            : <?php echo $hasil; ?>
+        </div>
+    <?php } ?>
+</div>
+
+</body>
+</html>
